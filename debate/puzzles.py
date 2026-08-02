@@ -13,6 +13,14 @@ single number exists.
 Constraint puzzles fix both. They are genuinely hard for a small model, and the answer is three
 words, so a call costs a fraction of the tokens.
 
+Four people, not five. The solver is brute force over the whole assignment space, which is 24^3 =
+13,824 candidates at four people and 120^3 = 1,728,000 at five, and it runs once per clue added
+and once per clue removed during minimisation. Measured rather than estimated: generating twenty
+five-person puzzles took 11,168 seconds, 558 seconds each, and one of the twenty still hit the
+attempt limit. Four people is 0.9 seconds for five puzzles. A real constraint solver would fix
+that; a second dependency and a second thing that can be subtly wrong would not obviously be an
+improvement for a difficulty knob this experiment did not end up needing.
+
 The uniqueness check is the part that matters. A puzzle with two consistent solutions has no
 correct answer, and a model that picks the other one would be marked wrong for being right. Every
 puzzle here is brute-forced over the whole assignment space and kept only if exactly one
